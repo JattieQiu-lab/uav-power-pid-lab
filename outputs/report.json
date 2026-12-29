@@ -1,0 +1,20 @@
+{
+  "flight_control": {
+    "rise_time_s": 0.275,
+    "settling_time_2pct_s": 0.545,
+    "overshoot_pct": 1.39,
+    "steady_state_error_deg": -0.2018,
+    "itae": 0.6636,
+    "gain_crossover_hz": 2.376,
+    "phase_margin_deg": 49.34,
+    "gain_margin_db": 16.1
+  },
+  "power_stage": {
+    "min_v_bus_v": 13.734,
+    "avg_v_out_v": 4.9994,
+    "max_delta_il_a": 0.6995,
+    "max_vout_ripple_mv": 11.892,
+    "avg_efficiency_pct": 93.27,
+    "ccm_ratio_pct": 100.0
+  }
+}
