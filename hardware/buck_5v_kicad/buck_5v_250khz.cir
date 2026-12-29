@@ -1,0 +1,36 @@
+* 4S LiPo (15.6V) -> 5V Avionics Synchronous Buck Converter (250 kHz)
+* Compatible with Ngspice and LTspice
+* Matches BuckParams in src/uav_power_pid/buck_converter.py
+
+* 4S LiPo Battery with 45 mOhm internal resistance
+Vbat vin_ideal 0 DC 15.6
+Rbat vin_ideal vin 0.045
+Cin  vin 0 47u IC=15.6
+
+* 250 kHz PWM Gate Drive (Duty D = 5.0 / 15.6 ~= 0.328, Period = 4us, Ton = 1.31us)
+Vpwm_hi gate_hi 0 PULSE(0 10 0 8n 8n 1.31u 4u)
+Vpwm_lo gate_lo 0 PULSE(10 0 0 8n 8n 1.35u 4u)
+
+* Synchronous Buck Half-Bridge Switches (Rds_on high=10mOhm, low=8mOhm)
+S_hi vin sw_node gate_hi 0 SW_HS
+S_lo sw_node 0 gate_lo 0 SW_LS
+.model SW_HS SW(Ron=0.010 Roff=1e6 Vt=5.0 Vh=0.5)
+.model SW_LS SW(Ron=0.008 Roff=1e6 Vt=5.0 Vh=0.5)
+
+* Main Power Inductor (22 uH, DCR = 14 mOhm)
+L1 sw_node l_mid 22u IC=2.0
+R_dcr l_mid vout 0.014
+
+* Output Capacitor Bank (100 uF, ESR = 12 mOhm)
+R_esr vout c_mid 0.012
+Cout c_mid 0 100u IC=5.0
+
+* Avionics + Flight Controller 5V Rail Load (~2.5 A nominal -> 2.0 Ohm)
+Rload vout 0 2.0
+
+* Transient analysis: simulate 2 ms, inspect steady-state ripple on last 40 us
+.tran 20n 2m 1.96m 20n UIC
+.measure tran Vout_avg AVG V(vout) FROM=1.96m TO=2m
+.measure tran Vout_pp  PP  V(vout) FROM=1.96m TO=2m
+.measure tran IL_pp    PP  I(L1)   FROM=1.96m TO=2m
+.end
