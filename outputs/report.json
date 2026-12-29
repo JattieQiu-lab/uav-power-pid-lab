@@ -9,6 +9,21 @@
     "phase_margin_deg": 49.34,
     "gain_margin_db": 16.1
   },
+  "state_estimation_kalman": {
+    "raw_accel_rmse_deg": 2.248,
+    "kalman_rmse_deg": 0.263,
+    "noise_reduction_pct": 88.3
+  },
+  "lqr_vs_pid": {
+    "lqr_gains": [
+      2.5122,
+      0.3796
+    ],
+    "lqr_settling_time_s": 0.6,
+    "lqr_overshoot_pct": 0.0,
+    "lqr_control_energy": 0.0749,
+    "pid_control_energy": 0.071
+  },
   "power_stage": {
     "min_v_bus_v": 13.734,
     "avg_v_out_v": 4.9994,
@@ -16,5 +31,21 @@
     "max_vout_ripple_mv": 11.892,
     "avg_efficiency_pct": 93.27,
     "ccm_ratio_pct": 100.0
+  },
+  "signal_edge_ai": {
+    "classes": [
+      "healthy",
+      "prop_imbalance",
+      "bearing_wear",
+      "battery_sag"
+    ],
+    "accuracy_pct": 100.0,
+    "macro_f1_pct": 100.0,
+    "per_class_f1": {
+      "healthy": 100.0,
+      "prop_imbalance": 100.0,
+      "bearing_wear": 100.0,
+      "battery_sag": 100.0
+    }
   }
 }
