@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uav-power-pid-lab"
+version = "1.0.0"
+description = "UAV Quadrotor Attitude PID Control & Synchronous Buck Power-Stage Co-Simulation Lab"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["uav", "quadrotor", "pid-control", "buck-converter", "power-electronics", "simulation", "eee"]
+
+[project.scripts]
+uav-power-pid = "uav_power_pid.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
