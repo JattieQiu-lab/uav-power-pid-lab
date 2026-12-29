@@ -1,0 +1,13 @@
+RefDes,Qty,Value,Footprint,MPN,Manufacturer,Description
+U1,1,TPS54531 / Sync Buck,SOIC-8-EP,TPS54531DDAR,Texas Instruments,"28V 5A Step-Down DC-DC Converter, 250-570kHz"
+L1,1,22uH / 6.5A,SMD-12x12mm,SRR1260-220M,Bourns,"Shielded Power Inductor 22uH 14mOhm DCR"
+C1,2,22uF / 35V X5R,1210,GRM32ER6YA226KE20L,Murata,"Input Bulk Ceramic Capacitor (4S LiPo)"
+C2,1,100nF / 50V X7R,0603,CL10B104KB8NNNC,Samsung,"High-Frequency Input Bypass Capacitor"
+C3,4,22uF / 16V X5R,1206,GRM31CR61C226ME15L,Murata,"Output MLCC Bank (88uF low-ESR)"
+C4,1,47uF / 16V Polymer,SMD-6.3x5.8,EEH-ZA1C470P,Panasonic,"Output Hybrid Polymer Bulk Cap (12mOhm ESR)"
+D1,1,SMAJ18A,DO-214AC,SMAJ18A,Littelfuse,"18V Unidirectional Input TVS Protection Diode"
+R1,1,52.3k 1%,0603,RC0603FR-0752K3L,Yageo,"Feedback Top Resistor (Vout = 5.00V)"
+R2,1,10.0k 1%,0603,RC0603FR-0710KL,Yageo,"Feedback Bottom Resistor (Vref = 0.8V)"
+R3,1,100k 1%,0603,RC0603FR-07100KL,Yageo,"EN UVLO Pull-up Resistor"
+J1,1,XT30-M,XT30_Vert,XT30PW-M,Amass,"4S LiPo Battery Power Input Connector"
+J2,1,JST-GH 4-Pin,JST_GH_BM04B,BM04B-GHS-TBT,JST,"5V Regulated Avionics / Pixhawk Power Output"
