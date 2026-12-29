@@ -7,18 +7,20 @@ on:
     branches: [main]
 
 jobs:
-  test-and-benchmark:
+  python-and-embedded-ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run unit tests
+      - name: Run Python unit test suite (Control, Power, Kalman, LQR, Edge-AI)
         env:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
-      - name: Run co-simulation benchmark
+      - name: Run full v2.0 co-simulation benchmark
         env:
           PYTHONPATH: src
         run: python -m uav_power_pid.cli --out outputs
+      - name: Compile & run STM32 C99 Q15 Fixed-Point PID SIL testbench
+        run: make -C firmware/stm32_q15_pid test
